@@ -11,7 +11,6 @@ COPY --chown=node:node router/public ./router/public
 COPY --chown=node:node router/catalog.snapshot.json ./router/
 ENV FREE_LLM_HOME=/data FREE_LLM_HOST=0.0.0.0 FREE_LLM_PORT=4000 NODE_ENV=production
 RUN mkdir -p /data && chown node:node /data
-VOLUME /data
 EXPOSE 4000
 HEALTHCHECK --interval=30s --timeout=5s CMD wget -qO- http://127.0.0.1:4000/health || exit 1
 USER node
